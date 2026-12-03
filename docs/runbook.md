@@ -78,6 +78,15 @@ powershell -ExecutionPolicy Bypass -File scripts\graph\import-acceptance-neo4j.p
 
 打开 <http://127.0.0.1:9627>，首次使用先注册账号。API 地址为 <http://127.0.0.1:8188>。未配置视觉模型时，可先使用文本问答与知识图谱。
 
+如果页面能打开但检索失败，可从本机检查后端和依赖：
+
+```powershell
+curl.exe --silent --show-error http://127.0.0.1:8188/api/v1/health
+curl.exe --silent --show-error http://127.0.0.1:8188/api/v1/health/dependencies
+```
+
+第二个接口列出 SQLite、Elasticsearch 和已配置的图谱与记忆服务。若状态为 `DEGRADED`，看 `dependencies` 中哪项以 `DOWN` 开头。模型的 `CONFIGURED` 表示已配置连接参数。
+
 停止应用运行 `stop-windows.bat`；停止 Docker 依赖运行：
 
 ```powershell
