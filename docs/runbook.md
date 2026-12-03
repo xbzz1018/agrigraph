@@ -62,13 +62,15 @@ $env:AGRIGRAPH_DATA_ROOT = 'C:\path\to\public-datasets'
 powershell -ExecutionPolicy Bypass -File scripts\data\prepare-knowledge-data.ps1 -DataRoot $env:AGRIGRAPH_DATA_ROOT
 Push-Location backend-python
 conda run --no-capture-output -n AiJava python -m alembic upgrade head
+# 可选：预览文档数量，不写入 Elasticsearch
+conda run --no-capture-output -n AiJava python -m app.import_knowledge --data-root $env:AGRIGRAPH_DATA_ROOT --dry-run
 conda run --no-capture-output -n AiJava python -m app.import_knowledge --data-root $env:AGRIGRAPH_DATA_ROOT --env-file ..\var\acceptance\infra.env
 Pop-Location
 powershell -ExecutionPolicy Bypass -File scripts\graph\build-neo4j-import.ps1 -DataRoot $env:AGRIGRAPH_DATA_ROOT
 powershell -ExecutionPolicy Bypass -File scripts\graph\import-acceptance-neo4j.ps1 -DataRoot $env:AGRIGRAPH_DATA_ROOT
 ```
 
-更多数据处理脚本见[脚本目录](../scripts/README.md)。
+预览输出 `DRY_RUN`，`documents` 是待导入文档数。更多数据处理脚本见[脚本目录](../scripts/README.md)。
 
 ## 启动应用
 
