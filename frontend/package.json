@@ -61,7 +61,7 @@
     "vue-draggable-plus": "0.6.0",
     "vue-i18n": "11.4.14",
     "vue-router": "4.5.1",
-    "ws": "^8.18.2"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@elegant-router/vue": "0.3.8",
